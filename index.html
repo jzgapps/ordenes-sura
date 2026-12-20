@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Descargar Órdenes SURA</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Descargar Órdenes SURA</h1>
+    <p>Obtiene el PDF de autorización desde el portal EPS SURA.</p>
+
+    <form id="formOrden">
+      <div class="form-group">
+        <label for="usuario">Usuario / Tipo de identificación</label>
+        <input type="text" id="usuario" name="usuario" value="1043323934" required />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Contraseña</label>
+        <input type="password" id="password" name="password" value="0607" required />
+      </div>
+
+      <div class="form-group">
+        <label for="cookies">Cookies de sesión de SURA (opcional)</label>
+        <textarea id="cookies" name="cookies" rows="3" placeholder="Pega aquí el valor completo de la cabecera Cookie (ej: ASP.NET_SessionId=xxx; .ASPXAUTH=yyy; ...)">
+Obtenlas abriendo DevTools (F12) > Red > cualquier petición a portaleps.epssura.com > Cabeceras de solicitud > Cookie
+        </textarea>
+        <p style="font-size:12px;color:#666;margin-top:4px;">Sin cookies, el servidor de SURA podría rechazar la petición por no estar autenticado.</p>
+      </div>
+
+      <hr />
+
+      <h3>Datos de la orden (body JSON)</h3>
+
+      <div class="form-group">
+        <label for="tipoDocumentoAfiliado">Tipo documento afiliado</label>
+        <input type="text" id="tipoDocumentoAfiliado" name="tipoDocumentoAfiliado" value="TI" required />
+      </div>
+
+      <div class="form-group">
+        <label for="numeroDocumentoAfiliado">Número documento afiliado</label>
+        <input type="text" id="numeroDocumentoAfiliado" name="numeroDocumentoAfiliado" value="1043323934" required />
+      </div>
+
+      <div class="form-group">
+        <label for="numeroSolicitud">Número solicitud</label>
+        <input type="text" id="numeroSolicitud" name="numeroSolicitud" value="285977833" required />
+      </div>
+
+      <div class="form-group">
+        <label for="numeroAutorizacion">Número autorización</label>
+        <input type="text" id="numeroAutorizacion" name="numeroAutorizacion" value="2264-351252502" required />
+      </div>
+
+      <div class="form-group">
+        <label for="fuenteOrden">Fuente orden</label>
+        <input type="text" id="fuenteOrden" name="fuenteOrden" value="6" required />
+      </div>
+
+      <button type="submit" id="btnDescargar">Descargar PDF</button>
+    </form>
+
+    <div id="resultado" class="resultado" style="display:none;"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
