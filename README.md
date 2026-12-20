@@ -1,112 +1,65 @@
-# OrdenesSURA - Descarga automática de órdenes EPS SURA
+# OrdenesSURA — Descarga de órdenes PBS de EPS SURA
 
-Pequeña aplicación SPA con proxy local en Python para descargar las órdenes de autorización del portal EPS SURA.
+Pequeña app para descargar el PDF de autorización de una orden desde el portal EPS SURA.
 
-El proxy evita problemas de CORS y permite reenviar las cookies de sesión de SURA para autenticar la petición.
+- **Frontend**: SPA estática (`index.html`, `styles.css`, `app.js`), desplegada en GitHub Pages.
+- **Backend**: un proxy que reenvía la petición a SURA con las cookies de sesión, porque el navegador bloquea el fetch directo por CORS.
+  - En local: `proxy.py` (Python).
+  - En línea: Cloudflare Worker (`worker/index.js`).
 
-## Estructura
+## Despliegue actual
 
-- `index.html` — Formulario con credenciales, datos del body JSON y campo para cookies de sesión.
-- `styles.css` — Estilos básicos.
-- `app.js` — Lógica: envía la petición al proxy local, recibe el `infoBytesPdfGenerado` (base64), lo decodifica y descarga el PDF como `Orden_No_[NumeroSolicitud].pdf`.
-- `proxy.py` — Servidor proxy en Python que reenvía la petición a SURA usando tus cookies de sesión.
-- `README.md` — Este archivo.
+| Elemento | URL |
+|---|---|
+| Repositorio | https://github.com/JZGSena/ordenes-sura |
+| GitHub Pages | https://jzgsena.github.io/ordenes-sura/ |
 
 ## Uso
 
-### 1. Ejecutar el proxy
+1. Abre la app:
+   - En local: `python proxy.py` y ve a `http://localhost:8000/index.html`.
+   - En línea: https://jzgsena.github.io/ordenes-sura/
+2. Inicia sesión en el portal EPS SURA (usuario `1043323934`, contraseña `0607`).
+3. F12 → pestaña **Red** → cualquier petición a `portaleps.epssura.com` → **Cabeceras de solicitud** → copia el valor completo de `Cookie`.
+4. Pega esa `Cookie` en el campo **Cookies de sesión de SURA**.
+5. Revisa los datos de la orden (vienen precargados con el ejemplo).
+6. Clic en **Descargar PDF**. Se guarda como `Orden_No_<NumeroSolicitud>.pdf`.
 
-Abre una terminal en la carpeta `OrdenesSURA` y ejecuta:
+## Desplegar / actualizar el Worker de Cloudflare
+
+Requiere estar autenticado en Cloudflare:
 
 ```bash
-python proxy.py
+npx wrangler login
+npx wrangler deploy
 ```
 
-Verás: `Proxy corriendo en http://localhost:8000`
+Tras desplegar, Wrangler imprime la URL del Worker
+(`https://ordenes-sura-proxy.<TU_CUENTA>.workers.dev`). Copia esa URL y
+reemplaza `TU_CUENTA` en la constante `WORKER_URL` de `app.js`, luego haz:
 
-### 2. Abrir la app
-
-Abre tu navegador en:
-
-```
-http://localhost:8000/index.html
+```bash
+git add app.js && git commit -m "Configurar URL del Worker" && git push
 ```
 
-### 3. Obtener las cookies de sesión de SURA
+El `wrangler.toml` ya trae el nombre `ordenes-sura-proxy`.
 
-1. Inicia sesión en el portal EPS SURA:
-   https://login.sura.com/sso/servicelogin.aspx?continueTo=https%3A%2F%2Fportaleps.epssura.com%2FServiciosUnClick%2F&service=epssura
+## Estructura
 
-   Usuario: `1043323934`
-   Contraseña: `0607`
-
-2. Una vez dentro, abre las Herramientas de Desarrollo (F12).
-
-3. Ve a la pestaña **Red** (Network).
-
-4. Haz cualquier petición al portal (o recarga la página).
-
-5. Busca una petición a `portaleps.epssura.com`, haz clic en ella.
-
-6. En **Cabeceras de solicitud** (Request Headers), busca la línea `Cookie`.
-
-7. Copia el valor completo (ej: `ASP.NET_SessionId=xxx; .ASPXAUTH=yyy; ...`).
-
-8. Pégalo en el campo **Cookies de sesión de SURA** del formulario.
-
-### 4. Llenar los datos de la orden
-
-| Campo | Valor de ejemplo |
+| Archivo | Función |
 |---|---|
-| Tipo documento afiliado | `TI` |
-| Número documento afiliado | `1043323934` |
-| Número solicitud | `285977833` |
-| Número autorización | `2264-351252502` |
-| Fuente orden | `6` |
+| `index.html` | Formulario con credenciales, cookies y datos del body JSON. |
+| `styles.css` | Estilos de la SPA. |
+| `app.js` | Envía la petición al proxy (local o Worker), decodifica el Base64 y descarga el PDF. |
+| `proxy.py` | Proxy local en Python. |
+| `worker/index.js` | Proxy en Cloudflare Worker para GitHub Pages. |
+| `wrangler.toml` | Configuración del Worker. |
+| `Guia_Usuario.pdf` | Guía de usuario en PDF. |
 
-### 5. Descargar
-
-Haz clic en **Descargar PDF**. El archivo se guardará como:
-
-```
-Orden_No_285977833.pdf
-```
-
-## Datos precargados
-
-El formulario viene con los valores de tu ejemplo ya llenados, excepto las cookies que debes pegar tú.
-
-## Endpoint consultado (a través del proxy)
+## Endpoint consultado
 
 ```
 POST https://portaleps.epssura.com/TramitesUnClickNet/api/AutorizacionOrdenes/ObtenerOrdenPBS
-Content-Type: application/json
 ```
 
-El campo de respuesta clave es `infoBytesPdfGenerado`, que contiene el PDF codificado en Base64.
-
----
-
-> **Nota:** Mantén la sesión del portal EPS SURA activa en el navegador mientras usas la app. Las cookies expiran con la sesión.
-
-## Conversión manual (script Python)
-
-Si prefieres guardar primero el texto base64 en un archivo `pdf.txt` y luego convertirlo con Python:
-
-```python
-import re
-import base64
-
-with open('pdf.txt', 'r') as f:
-    contenido = f.read()
-
-match = re.search(r'JVBER[^"]+', contenido)
-if match:
-    base64_str = match.group(0)
-    pdf_bytes = base64.b64decode(base64_str)
-    with open('Orden_No_.pdf', 'wb') as f:
-        f.write(pdf_bytes)
-    print("✅ PDF creado exitosamente!")
-else:
-    print("❌ No se encontró contenido Base64 válido")
-```
+Respuesta: campo `infoBytesPdfGenerado` con el PDF en Base64.
