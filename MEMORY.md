@@ -12,7 +12,8 @@ App para descargar el PDF de autorización de órdenes PBS del portal EPS SURA (
 
 ## Historial fechado
 - 2026-12-20: Creada la app en `Apps REA/OrdenesSURA`. Corregidos acentos del form. Generada `Guia_Usuario.pdf`. Creado enlace simbólico desde `D:\Info Usuarios\JeysonZG\Escritorio\Matthew\Descarga_de_ordenes\nuevaFormaDescargaOrdenes` → carpeta de la app.
-- 2026-12-20: Validado que GitHub Pages no ejecuta Python y que el fetch directo a SURA falla por CORS (`Failed to fetch`). Creado repo `JZGSena/ordenes-sura` y activado Pages en `master:/` → https://jzgsena.github.io/ordenes-sura/ (build OK, status 200). Añadido `worker/index.js` (Cloudflare Worker) y `app.js` detecta local vs Worker. Pendiente: desplegar Worker (requiere `npx wrangler login`) y poner su URL en `WORKER_URL` de `app.js`.
+- 2026-12-20: Validado que GitHub Pages no ejecuta Python y que el fetch directo a SURA falla por CORS (`Failed to fetch`). Creado repo `JZGSena/ordenes-sura` y activado Pages en `master:/` → https://jzgsena.github.io/ordenes-sura/ (build OK, status 200). Añadido `worker/index.js` (Cloudflare Worker) y `app.js` detecta local vs Worker.
+- 2026-12-20: Usuario desplegó el Worker en `https://ordenes-sura-proxy.ordenessura.workers.dev` (subdominio `ordenessura`, Version ID 06df9e68-69b3-427d-aba7-ed691d34231a). `WORKER_URL` de `app.js` actualizado con esa URL; README y MEMORY actualizados.
 
 ## Decisiones / trampas
 - El endpoint SURA devuelve `infoBytesPdfGenerado` (PDF en base64); sin cookies válidas responde 401.

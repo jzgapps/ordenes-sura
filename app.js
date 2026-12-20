@@ -1,6 +1,5 @@
 // En local se usa proxy.py; en GitHub Pages se usa el Worker de Cloudflare.
-// Tras desplegar el Worker, reemplaza TU_CUENTA por tu subdominio de workers.dev.
-const WORKER_URL = 'https://ordenes-sura-proxy.TU_CUENTA.workers.dev';
+const WORKER_URL = 'https://ordenes-sura-proxy.ordenessura.workers.dev';
 const API_URL = location.hostname === 'localhost' || location.hostname === '127.0.0.1'
   ? 'http://localhost:8000/api/orden'
   : WORKER_URL;

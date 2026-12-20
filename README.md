@@ -34,9 +34,14 @@ npx wrangler login
 npx wrangler deploy
 ```
 
-Tras desplegar, Wrangler imprime la URL del Worker
-(`https://ordenes-sura-proxy.<TU_CUENTA>.workers.dev`). Copia esa URL y
-reemplaza `TU_CUENTA` en la constante `WORKER_URL` de `app.js`, luego haz:
+El Worker ya está desplegado y configurado en:
+
+```
+https://ordenes-sura-proxy.ordenessura.workers.dev
+```
+
+Esa URL está puesta en la constante `WORKER_URL` de `app.js`. Si vuelves a
+desplegar el Worker con otro subdominio, actualiza esa constante y haz:
 
 ```bash
 git add app.js && git commit -m "Configurar URL del Worker" && git push
