@@ -12,8 +12,9 @@ document.getElementById('formOrden').addEventListener('submit', async function (
   resultado.style.display = 'none';
   resultado.className = 'resultado';
 
+  const btnLabel = document.getElementById('btn-label');
   btn.disabled = true;
-  btn.textContent = 'Descargando...';
+  btnLabel.textContent = 'Descargando...';
 
   try {
     const numeroSolicitud = document.getElementById('numeroSolicitud').value.trim();
@@ -65,7 +66,7 @@ document.getElementById('formOrden').addEventListener('submit', async function (
     link.click();
     URL.revokeObjectURL(url);
 
-    resultado.textContent = `✅ PDF descargado: ${nombreArchivo}`;
+    resultado.textContent = `PDF descargado: ${nombreArchivo}`;
     resultado.className = 'resultado exito';
     resultado.style.display = 'block';
   } catch (err) {
@@ -75,11 +76,11 @@ document.getElementById('formOrden').addEventListener('submit', async function (
         ? 'No se pudo conectar al proxy. Ejecuta `python proxy.py` en http://localhost:8000'
         : 'No se pudo conectar al Worker de Cloudflare. Verifica WORKER_URL en app.js';
     }
-    resultado.textContent = `❌ Error: ${msg}`;
+    resultado.textContent = `Error: ${msg}`;
     resultado.className = 'resultado error';
     resultado.style.display = 'block';
   } finally {
     btn.disabled = false;
-    btn.textContent = 'Descargar PDF';
+    btnLabel.textContent = 'Descargar PDF';
   }
 });

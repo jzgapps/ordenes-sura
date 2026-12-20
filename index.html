@@ -2,67 +2,88 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Descargar Órdenes SURA</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#123047" />
+  <title>Descargar órdenes SURA</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%23123047'/%3E%3Cpath%20d='M20%2012h16l10%2010v30H20z'%20fill='none'%20stroke='%23F5F8FA'%20stroke-width='4'%20stroke-linejoin='round'/%3E%3Cpath%20d='M36%2012v10h10'%20fill='none'%20stroke='%23F5F8FA'%20stroke-width='4'%20stroke-linejoin='round'/%3E%3Cpath%20d='m25%2038%206%206%2011-13'%20fill='none'%20stroke='%23E8892B'%20stroke-width='5'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="container">
-    <h1>Descargar Órdenes SURA</h1>
-    <p>Obtiene el PDF de autorización desde el portal EPS SURA.</p>
-
-    <form id="formOrden">
-      <div class="form-group">
-        <label for="usuario">Usuario / Tipo de identificación</label>
-        <input type="text" id="usuario" name="usuario" value="1043323934" required />
+  <div class="page">
+    <header class="masthead">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M20 12h16l10 10v30H20z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" />
+          <path d="M36 12v10h10" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" />
+          <path d="m25 38 6 6 11-13" fill="none" stroke="var(--amber)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="brand-name">Órdenes <strong>SURA</strong></span>
       </div>
+      <p class="masthead-note">Autorizaciones PBS · EPS SURA</p>
+    </header>
 
-      <div class="form-group">
-        <label for="password">Contraseña</label>
-        <input type="password" id="password" name="password" value="0607" required />
-      </div>
+    <main class="layout">
+      <section class="intro" aria-labelledby="titulo">
+        <h1 id="titulo">Descarga el PDF de una orden PBS</h1>
+        <p class="lead">Pega la cookie de tu sesión en SURA y completa los datos de la orden. El archivo se guarda en tu dispositivo.</p>
 
-      <div class="form-group">
-        <label for="cookies">Cookies de sesión de SURA (opcional)</label>
-        <textarea id="cookies" name="cookies" rows="3" placeholder="Pega aquí el valor completo de la cabecera Cookie (ej: ASP.NET_SessionId=xxx; .ASPXAUTH=yyy; ...)">
-Obtenlas abriendo DevTools (F12) > Red > cualquier petición a portaleps.epssura.com > Cabeceras de solicitud > Cookie
-        </textarea>
-        <p style="font-size:12px;color:#666;margin-top:4px;">Sin cookies, el servidor de SURA podría rechazar la petición por no estar autenticado.</p>
-      </div>
+        <ol class="steps">
+          <li>Inicia sesión en el portal de EPS SURA.</li>
+          <li>Copia la cabecera <code>Cookie</code> desde DevTools → Red → Cabeceras de solicitud.</li>
+          <li>Pega la cookie, revisa los datos y pulsa <strong>Descargar PDF</strong>.</li>
+        </ol>
+      </section>
 
-      <hr />
+      <section class="panel" aria-labelledby="form-titulo">
+        <h2 id="form-titulo">Datos de la orden</h2>
 
-      <h3>Datos de la orden (body JSON)</h3>
+        <form id="formOrden">
+          <div class="field field--full">
+            <label for="cookies">Cookie de la sesión de SURA</label>
+            <textarea id="cookies" name="cookies" rows="3" placeholder="ASP.NET_SessionId=…; .ASPXAUTH=…" spellcheck="false"></textarea>
+            <p class="hint">Sin una cookie válida, SURA rechaza la petición.</p>
+          </div>
 
-      <div class="form-group">
-        <label for="tipoDocumentoAfiliado">Tipo documento afiliado</label>
-        <input type="text" id="tipoDocumentoAfiliado" name="tipoDocumentoAfiliado" value="TI" required />
-      </div>
+          <div class="fields">
+            <div class="field">
+              <label for="tipoDocumentoAfiliado">Tipo de documento</label>
+              <input type="text" id="tipoDocumentoAfiliado" name="tipoDocumentoAfiliado" value="TI" required />
+            </div>
+            <div class="field">
+              <label for="numeroDocumentoAfiliado">Número de documento</label>
+              <input class="num" type="text" id="numeroDocumentoAfiliado" name="numeroDocumentoAfiliado" value="1043323934" required />
+            </div>
+            <div class="field">
+              <label for="numeroSolicitud">Número de solicitud</label>
+              <input class="num" type="text" id="numeroSolicitud" name="numeroSolicitud" value="285977833" required />
+            </div>
+            <div class="field">
+              <label for="numeroAutorizacion">Número de autorización</label>
+              <input class="num" type="text" id="numeroAutorizacion" name="numeroAutorizacion" value="2264-351252502" required />
+            </div>
+            <div class="field">
+              <label for="fuenteOrden">Fuente de la orden</label>
+              <input class="num" type="text" id="fuenteOrden" name="fuenteOrden" value="6" required />
+            </div>
+          </div>
 
-      <div class="form-group">
-        <label for="numeroDocumentoAfiliado">Número documento afiliado</label>
-        <input type="text" id="numeroDocumentoAfiliado" name="numeroDocumentoAfiliado" value="1043323934" required />
-      </div>
+          <button type="submit" id="btnDescargar">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3v12m0 0 4-4m-4 4-4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M4 17v3h16v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span id="btn-label">Descargar PDF</span>
+          </button>
 
-      <div class="form-group">
-        <label for="numeroSolicitud">Número solicitud</label>
-        <input type="text" id="numeroSolicitud" name="numeroSolicitud" value="285977833" required />
-      </div>
+          <p id="resultado" class="resultado" role="status" aria-live="polite" style="display:none;"></p>
+        </form>
+      </section>
+    </main>
 
-      <div class="form-group">
-        <label for="numeroAutorizacion">Número autorización</label>
-        <input type="text" id="numeroAutorizacion" name="numeroAutorizacion" value="2264-351252502" required />
-      </div>
-
-      <div class="form-group">
-        <label for="fuenteOrden">Fuente orden</label>
-        <input type="text" id="fuenteOrden" name="fuenteOrden" value="6" required />
-      </div>
-
-      <button type="submit" id="btnDescargar">Descargar PDF</button>
-    </form>
-
-    <div id="resultado" class="resultado" style="display:none;"></div>
+    <footer class="footer">El PDF se nombra con el número de solicitud: <span class="num">Orden_No_285977833.pdf</span></footer>
   </div>
 
   <script src="app.js"></script>

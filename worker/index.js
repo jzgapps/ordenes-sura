@@ -13,7 +13,7 @@ const CAMPOS = [
 ];
 
 const ORIGENES_PERMITIDOS = [
-  "https://jzgsena.github.io",
+  "https://jzgapps.github.io",
   "http://localhost:8000",
 ];
 

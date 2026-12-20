@@ -1,3 +1,7 @@
 # Generado por wrangler / npm
 .wrangler/
 node_modules/
+
+# Instalación local de Impeccable (regenerable; no publicar en Pages)
+.opencode/
+.impeccable/

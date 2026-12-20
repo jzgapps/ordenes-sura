@@ -2,7 +2,7 @@
 
 Pequeña app para descargar el PDF de autorización de una orden desde el portal EPS SURA.
 
-- **Frontend**: SPA estática (`index.html`, `styles.css`, `app.js`), desplegada en GitHub Pages.
+- **Frontend**: SPA estática (`index.html`, `styles.css`, `app.js`), responsive (teléfono, tablet y escritorio), desplegada en GitHub Pages.
 - **Backend**: un proxy que reenvía la petición a SURA con las cookies de sesión, porque el navegador bloquea el fetch directo por CORS.
   - En local: `proxy.py` (Python).
   - En línea: Cloudflare Worker (`worker/index.js`).
@@ -11,17 +11,18 @@ Pequeña app para descargar el PDF de autorización de una orden desde el portal
 
 | Elemento | URL |
 |---|---|
-| Repositorio | https://github.com/JZGSena/ordenes-sura |
-| GitHub Pages | https://jzgsena.github.io/ordenes-sura/ |
+| Repositorio | https://github.com/jzgapps/ordenes-sura |
+| GitHub Pages | https://jzgapps.github.io/ordenes-sura/ |
+| Worker | https://ordenes-sura-proxy.ordenessura.workers.dev |
 
 ## Uso
 
 1. Abre la app:
    - En local: `python proxy.py` y ve a `http://localhost:8000/index.html`.
-   - En línea: https://jzgsena.github.io/ordenes-sura/
-2. Inicia sesión en el portal EPS SURA (usuario `1043323934`, contraseña `0607`).
+   - En línea: https://jzgapps.github.io/ordenes-sura/
+2. Inicia sesión en el portal EPS SURA con tu usuario y contraseña habituales (ya no se introducen en esta app).
 3. F12 → pestaña **Red** → cualquier petición a `portaleps.epssura.com` → **Cabeceras de solicitud** → copia el valor completo de `Cookie`.
-4. Pega esa `Cookie` en el campo **Cookies de sesión de SURA**.
+4. Pega esa `Cookie` en el campo **Cookie de la sesión de SURA**.
 5. Revisa los datos de la orden (vienen precargados con el ejemplo).
 6. Clic en **Descargar PDF**. Se guarda como `Orden_No_<NumeroSolicitud>.pdf`.
 
@@ -47,18 +48,21 @@ desplegar el Worker con otro subdominio, actualiza esa constante y haz:
 git add app.js && git commit -m "Configurar URL del Worker" && git push
 ```
 
-El `wrangler.toml` ya trae el nombre `ordenes-sura-proxy`.
+El `wrangler.toml` ya trae el nombre `ordenes-sura-proxy`. El Worker solo acepta
+peticiones de `https://jzgapps.github.io` y de `http://localhost:8000` (lista
+`ORIGENES_PERMITIDOS` en `worker/index.js`).
 
 ## Estructura
 
 | Archivo | Función |
 |---|---|
-| `index.html` | Formulario con credenciales, cookies y datos del body JSON. |
-| `styles.css` | Estilos de la SPA. |
+| `index.html` | Formulario con cookie y datos del body JSON; interfaz responsive. |
+| `styles.css` | Estilos de la SPA (paleta tinta/azul clínico/ámbar). |
 | `app.js` | Envía la petición al proxy (local o Worker), decodifica el Base64 y descarga el PDF. |
 | `proxy.py` | Proxy local en Python. |
 | `worker/index.js` | Proxy en Cloudflare Worker para GitHub Pages. |
 | `wrangler.toml` | Configuración del Worker. |
+| `PRODUCT.md` | Verdad del producto para Impeccable. |
 | `Guia_Usuario.pdf` | Guía de usuario en PDF. |
 
 ## Endpoint consultado
