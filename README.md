@@ -2,6 +2,8 @@
 
 Pequeña app para descargar el PDF de autorización de una orden desde el portal EPS SURA.
 
+**Versión actual: v1.0.1** (SemVer). Historial en [CHANGELOG.md](CHANGELOG.md).
+
 - **Frontend**: SPA estática (`index.html`, `styles.css`, `app.js`), responsive (teléfono, tablet y escritorio), desplegada en GitHub Pages.
 - **Backend**: un proxy que reenvía la petición a SURA con las cookies de sesión, porque el navegador bloquea el fetch directo por CORS.
   - En local: `proxy.py` (Python).
@@ -24,7 +26,7 @@ Pequeña app para descargar el PDF de autorización de una orden desde el portal
 3. F12 → pestaña **Red** → cualquier petición a `portaleps.epssura.com` → **Cabeceras de solicitud** → copia el valor completo de `Cookie`.
 4. Pega esa `Cookie` en el campo **Cookie de la sesión de SURA**.
 5. Revisa los datos de la orden (vienen precargados con el ejemplo).
-6. Clic en **Descargar PDF**. Se guarda como `Orden_No_<NumeroSolicitud>.pdf`.
+6. Clic en **Descargar PDF**. Se guarda como `Orden_No_<NumeroAutorizacion>.pdf`, conservando los guiones del número de autorización (ejemplo: `Orden_No_7-511045600.pdf`). El número de solicitud sigue enviándose a SURA, pero ya no aparece en el nombre del archivo.
 
 ## Desplegar / actualizar el Worker de Cloudflare
 

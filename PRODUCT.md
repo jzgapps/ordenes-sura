@@ -12,7 +12,7 @@ Quien necesita descargar el PDF de autorización de una orden PBS de EPS SURA de
 
 ## Product Purpose
 
-Obtener el PDF de autorización del portal EPS SURA a partir de los datos de la orden (tipo y número de documento del afiliado, número de solicitud, número de autorización y fuente de la orden). El éxito es guardar el archivo `Orden_No_<NumeroSolicitud>.pdf`.
+Obtener el PDF de autorización del portal EPS SURA a partir de los datos de la orden (tipo y número de documento del afiliado, número de solicitud, número de autorización y fuente de la orden). El éxito es guardar el archivo `Orden_No_<NumeroAutorizacion>.pdf`, con los guiones tal cual.
 
 ## Positioning
 
@@ -43,4 +43,4 @@ Nombre del proyecto `OrdenesSURA` y título «Descargar Órdenes SURA»; textos 
 
 - Conservar el flujo y los datos precargados que ya funcionan.
 - Mantener el mismo comportamiento en Pages y en local.
-- Nombrar el PDF con el número de solicitud de la orden.
+- Nombrar el PDF con el número de autorización de la orden, conservando sus guiones.

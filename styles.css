@@ -285,6 +285,11 @@ button:disabled {
   font-size: 0.82rem;
 }
 
+.version {
+  float: right;
+  font-family: var(--mono);
+}
+
 @media (min-width: 640px) {
   .fields {
     grid-template-columns: repeat(2, minmax(0, 1fr));

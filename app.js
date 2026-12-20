@@ -57,8 +57,9 @@ document.getElementById('formOrden').addEventListener('submit', async function (
     const byteArray = new Uint8Array(byteNumbers);
     const blob = new Blob([byteArray], { type: 'application/pdf' });
 
-    // Descargar con nombre: Orden_No_[NumeroSolicitud].pdf
-    const nombreArchivo = `Orden_No_${numeroSolicitud || 'PDF'}.pdf`;
+    // Descargar con nombre: Orden_No_[NumeroAutorizacion].pdf (conserva los guiones)
+    const numeroAutorizacion = document.getElementById('numeroAutorizacion').value.trim();
+    const nombreArchivo = `Orden_No_${numeroAutorizacion || 'PDF'}.pdf`;
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
