@@ -23,9 +23,18 @@ App para descargar el PDF de autorización de órdenes PBS del portal EPS SURA. 
 
 - 2026-12-20: **v1.0.1** (SemVer): el nombre del PDF pasa de `Orden_No_<NumeroSolicitud>.pdf` a `Orden_No_<NumeroAutorizacion>.pdf`, conservando los guiones (ej. `Orden_No_7-511045600.pdf`). `numeroSolicitud` sigue enviándose a SURA; solo cambia el nombre del archivo. Añadido `CHANGELOG.md` con v1.0.0 (rediseño + migración) y v1.0.1. Versión visible en el pie de la interfaz, en README y en `Guia_Usuario.pdf`. Actualizados `AGENTS.md`, `PRODUCT.md`, `index.html`, `app.js`, `styles.css` y la guía. Etiqueta git `v1.0.1`.
 
+- 2026-12-20: **v1.1.0** (SemVer):
+  - Combo `#tipoDocumentoAfiliado` alineado con los 14 tipos oficiales de SURA según `json/tiposdocbh.json` del portal: CC, CE, CD, CN, NU, PA, PE, PF, PT, PC, RC, SC, TI, NI (etiquetas separadas con `·` tras el detector Impeccable).
+  - Descartado el login automático en el Worker: el OAuth del portal `/TramitesUnClickNet/oauth/public/token` exige `tokenCaptcha` de reCAPTCHA (validado en servidor) y el SSO `login.sura.com` usaría credenciales de SURA.
+  - Explicado al usuario que un botón de la SPA no puede leer la cabecera `Cookie` de otra pestaña (bloqueo entre orígenes y cookies HttpOnly). El usuario eligió la alternativa **marcador para SURA**.
+  - Añadido botón `#btnMarcador` («Copiar marcador para SURA») y `<details class="ayuda-marcador">` en `index.html`; en `app.js` se añadieron `leerOrden()`, `mostrarResultado()`, `crearMarcador()` (bookmarklet que hace POST mismo-origen con `credentials:"include"` y descarga `Orden_No_<NumeroAutorizacion>.pdf`) y `copiarAlPortapapeles()` con fallback `execCommand`. Estilos de botón secundario y ayuda en `styles.css`. La versión del pie pasa a `v1.1.0`.
+  - Probado: `node --check app.js`, simulación del bookmarklet con `fetch`/DOM simulados (body, POST con credenciales y nombre de archivo correctos), clic real en la SPA local (copiado al portapapeles y mensaje de éxito), responsive sin desbordamiento a 390/820/1440 px y detector Impeccable sin hallazgos. `Guia_Usuario.pdf` regenerada (v1.1.0) con el modo móvil y los 14 tipos. Actualizados `README.md`, `PRODUCT.md`, `CHANGELOG.md`, `AGENTS.md`.
+
 ## Decisiones / trampas
 - El endpoint SURA devuelve `infoBytesPdfGenerado` (PDF en base64); sin cookies válidas responde 401.
 - `document.cookie` no expone las cookies HttpOnly: hay que pegar la cabecera `Cookie` completa desde DevTools → Red.
+- Una página web no puede leer la cabecera `Cookie` de otra pestaña de otro origen, y las cookies de sesión de SURA son HttpOnly; el login automático del portal exige reCAPTCHA. Para móvil sin DevTools se usa el marcador generado por la app, que ejecuta la petición dentro del origen de SURA con la sesión del navegador. Algunas versiones de Chrome Android no ejecutan marcadores con JavaScript; Safari iOS sí.
+- El Worker no interviene en el modo marcador: la petición sale de la pestaña de `portaleps.epssura.com` y usa sus cookies directamente.
 - El viejo `python -m http.server` daba 501 en POST; usar siempre `python proxy.py`.
 - Si cambia el dominio de Pages, actualizar `ORIGENES_PERMITIDOS` en `worker/index.js` y redesplegar con `npx wrangler deploy`; si cambia el subdominio del Worker, actualizar `WORKER_URL` en `app.js`.
 - Impeccable en OpenCode no cablea hooks automáticos (`hooks on` avisa "No design harness is wired"): el detector se ejecuta a mano con `.opencode\skills\impeccable\scripts\impeccable.cmd detect --json --changed` tras editar la UI. Cada tarea de diseño va en un chat nuevo en esta misma carpeta.

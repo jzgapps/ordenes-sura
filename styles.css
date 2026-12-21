@@ -172,6 +172,7 @@ label {
 }
 
 input,
+select,
 textarea {
   display: block;
   width: 100%;
@@ -186,6 +187,15 @@ textarea {
   line-height: 1.4;
 }
 
+select {
+  appearance: none;
+  padding-right: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%23526a7b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 18px;
+}
+
 textarea {
   min-height: 96px;
   resize: vertical;
@@ -193,12 +203,15 @@ textarea {
 }
 
 input:hover,
+select:hover,
 textarea:hover {
   border-color: #a9bfcb;
 }
 
 input:focus-visible,
+select:focus-visible,
 textarea:focus-visible,
+summary:focus-visible,
 button:focus-visible {
   outline: 3px solid rgba(12, 110, 138, 0.3);
   outline-offset: 2px;
@@ -257,6 +270,40 @@ button:disabled {
   cursor: progress;
 }
 
+.btn-secundario {
+  margin-top: 12px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--ink);
+}
+
+@media (hover: hover) {
+  .btn-secundario:hover:not(:disabled) {
+    background: var(--paper);
+  }
+}
+
+.ayuda-marcador {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.ayuda-marcador summary {
+  color: var(--ink);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ayuda-marcador ol {
+  margin: 10px 0 0;
+  padding-left: 20px;
+}
+
+.ayuda-marcador li {
+  margin-bottom: 6px;
+}
+
 .resultado {
   margin: 18px 0 0;
   padding: 14px 16px;
@@ -309,6 +356,7 @@ button:disabled {
 
 @media (pointer: coarse) {
   input,
+  select,
   textarea {
     min-height: 48px;
   }

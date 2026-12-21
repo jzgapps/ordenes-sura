@@ -8,7 +8,7 @@ web
 
 ## Users
 
-Quien necesita descargar el PDF de autorización de una orden PBS de EPS SURA desde el navegador, pegando la Cookie de su sesión y los datos de la orden. (Inferido del repositorio: uso operativo del propio desarrollador o de personal que gestiona autorizaciones.)
+Quien necesita descargar el PDF de autorización de una orden PBS de EPS SURA desde el navegador, pegando la Cookie de su sesión o usando un marcador en móvil. (Inferido del repositorio: uso operativo del propio desarrollador o de personal que gestiona autorizaciones.)
 
 ## Product Purpose
 
@@ -20,16 +20,18 @@ Una sola página estática que funciona igual en GitHub Pages que en local: como
 
 ## Operating Context
 
-El usuario abre la app en el navegador, inicia sesión en `portaleps.epssura.com`, copia la cabecera `Cookie` desde DevTools → Red → Cabeceras de solicitud, pega los datos de la orden y pulsa **Descargar PDF**. En línea se sirve desde `https://jzgapps.github.io/ordenes-sura/` y el reenvío lo hace el Worker; en local se ejecuta `python proxy.py` y se abre `http://localhost:8000/index.html`.
+El usuario abre la app en el navegador, elige el tipo de documento (lista oficial de SURA), completa los datos de la orden y pulsa **Descargar PDF**. En escritorio puede copiar la cabecera `Cookie` desde DevTools → Red → Cabeceras de solicitud y pegarla en el formulario. En móvil sin DevTools, pulsa **Copiar marcador para SURA**, guarda el código como marcador y lo ejecuta en la pestaña del portal EPS SURA con sesión abierta: el marcador hace la petición desde el origen de SURA y descarga el PDF. En línea se sirve desde `https://jzgapps.github.io/ordenes-sura/` y el reenvío por cookie lo hace el Worker; en local se ejecuta `python proxy.py` y se abre `http://localhost:8000/index.html`.
 
 ## Capabilities and Constraints
 
 - Frontend SPA vanilla (`index.html`, `styles.css`, `app.js`), sin frameworks JS ni bundlers.
 - El endpoint `POST /TramitesUnClickNet/api/AutorizacionOrdenes/ObtenerOrdenPBS` devuelve el PDF en Base64 en `infoBytesPdfGenerado`.
-- Sin cookies válidas SURA responde `401`; las cookies HttpOnly no se leen con `document.cookie`, por eso se pega la cabecera completa.
+- Sin cookies válidas SURA responde `401`; las cookies HttpOnly no se leen con `document.cookie`, por eso se pega la cabecera completa o se usa el marcador.
 - GitHub Pages solo sirve archivos estáticos: no puede ejecutar el proxy Python.
+- Combo con los 14 tipos de documento oficiales de SURA: CC, CE, CD, CN, NU, PA, PE, PF, PT, PC, RC, SC, TI, NI.
+- No es posible leer la cabecera `Cookie` de otra pestaña desde la SPA (bloqueo entre orígenes y cookies HttpOnly); el login automático no es viable porque SURA exige reCAPTCHA. El botón **Copiar marcador para SURA** cubre el uso móvil sin DevTools. Algunas versiones de Chrome para Android no ejecutan marcadores con JavaScript; Safari iOS sí.
 - Confirmado por el usuario: conservar los datos precargados del formulario, los campos de la orden, el campo de cookies y el flujo actual de descarga.
-- Inferido del repositorio: los datos de la orden están precargados para uso operativo, no como sistema de cuentas. Las credenciales de SURA no se introducen en la app (el usuario inicia sesión en el portal y pega solo la Cookie).
+- Inferido del repositorio: los datos de la orden están precargados para uso operativo, no como sistema de cuentas. Las credenciales de SURA no se introducen en la app.
 
 ## Brand Commitments
 

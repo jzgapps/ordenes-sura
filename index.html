@@ -50,7 +50,22 @@
           <div class="fields">
             <div class="field">
               <label for="tipoDocumentoAfiliado">Tipo de documento</label>
-              <input type="text" id="tipoDocumentoAfiliado" name="tipoDocumentoAfiliado" value="TI" required />
+              <select id="tipoDocumentoAfiliado" name="tipoDocumentoAfiliado" required>
+                <option value="CC">CC · Cédula de ciudadanía</option>
+                <option value="CE">CE · Cédula de extranjería</option>
+                <option value="TI" selected>TI · Tarjeta de identidad</option>
+                <option value="RC">RC · Registro civil</option>
+                <option value="PA">PA · Pasaporte</option>
+                <option value="CD">CD · Carné diplomático</option>
+                <option value="CN">CN · Certificado de nacido vivo</option>
+                <option value="NU">NU · N.U.I.P.</option>
+                <option value="PE">PE · Permiso especial</option>
+                <option value="PF">PF · Permiso especial de formalización</option>
+                <option value="PT">PT · Permiso por protección temporal</option>
+                <option value="PC">PC · PEP tutor</option>
+                <option value="SC">SC · Salvoconducto de permanencia</option>
+                <option value="NI">NI · NIT</option>
+              </select>
             </div>
             <div class="field">
               <label for="numeroDocumentoAfiliado">Número de documento</label>
@@ -78,12 +93,30 @@
             <span id="btn-label">Descargar PDF</span>
           </button>
 
+          <button type="button" id="btnMarcador" class="btn-secundario">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 5h9a2 2 0 0 1 2 2v9M5 9v9a2 2 0 0 0 2 2h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M9 9h6v6H9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+            </svg>
+            <span id="btn-marcador-label">Copiar marcador para SURA</span>
+          </button>
+
+          <details class="ayuda-marcador">
+            <summary>¿Cómo usar el marcador en el móvil?</summary>
+            <ol>
+              <li>Pulsa <strong>Copiar marcador para SURA</strong>.</li>
+              <li>En tu navegador crea un marcador y pega el código copiado como URL.</li>
+              <li>Con la sesión abierta en el portal de EPS SURA, abre esa pestaña y toca el marcador: el PDF se descarga como <span class="num">Orden_No_…pdf</span>.</li>
+            </ol>
+            <p class="hint">El marcador usa la sesión de SURA del navegador, sin copiar la cookie. Algunas versiones de Chrome para Android no ejecutan marcadores con JavaScript.</p>
+          </details>
+
           <p id="resultado" class="resultado" role="status" aria-live="polite" style="display:none;"></p>
         </form>
       </section>
     </main>
 
-    <footer class="footer">El PDF se nombra con el número de autorización: <span class="num">Orden_No_2264-351252502.pdf</span> <span class="version">v1.0.1</span></footer>
+    <footer class="footer">El PDF se nombra con el número de autorización: <span class="num">Orden_No_2264-351252502.pdf</span> <span class="version">v1.1.0</span></footer>
   </div>
 
   <script src="app.js"></script>
